@@ -1,0 +1,11 @@
+<section class="first-entry home-info">
+  <p class="lab-eyebrow">A notebook on AI &amp; machine learning</p>
+  <header class="entry-header"><h1>{{ .Site.Params.homeInfoParams.Title }}</h1></header>
+  <div class="entry-content">{{ .Site.Params.homeInfoParams.Content | markdownify }}</div>
+  <nav class="lab-topics" aria-label="Explore by topic">
+    {{ range slice "Study" "Experiments" "Engineering" "Thoughts" }}
+    <a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }} <span aria-hidden="true">↗</span></a>
+    {{ end }}
+  </nav>
+  <footer class="entry-footer">{{ partial "social_icons.html" (dict "align" "left" "Site" .Site) }}</footer>
+</section>

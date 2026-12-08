@@ -1,0 +1,13 @@
+{{ if .Param "math" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+{{ $math := resources.Get "js/math.js" | minify | fingerprint }}
+<script defer src="{{ $math.RelPermalink }}" integrity="{{ $math.Data.Integrity }}"></script>
+{{ end }}
+{{/* Render content before checking the flag set by the Mermaid render hook. */}}
+{{ $content := .Content }}
+{{ if .Page.Store.Get "hasMermaid" }}
+{{ $mermaid := resources.Get "js/diagrams.js" | minify | fingerprint }}
+<script type="module" src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}"></script>
+{{ end }}

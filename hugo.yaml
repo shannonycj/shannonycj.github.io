@@ -1,0 +1,64 @@
+baseURL: https://shannonycj.github.io/
+locale: en-US
+title: Chenjie's Lab Notes
+theme: PaperMod
+timeZone: Asia/Singapore
+enableRobotsTXT: true
+pagination:
+  pagerSize: 10
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+outputs:
+  home: [HTML, RSS, JSON]
+params:
+  env: production
+  description: Notes on AI and machine learning — studies, experiments, engineering, and ideas in progress.
+  author: Chenjie
+  defaultTheme: auto
+  mainSections: [posts]
+  ShowReadingTime: true
+  ShowBreadCrumbs: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  ShowAllPagesInArchive: false
+  DateFormat: January 2, 2006
+  disableSpecial1stPost: true
+  homeInfoParams:
+    Title: Notes from a work in progress.
+    Content: |
+      I'm Chenjie. This is my notebook for studying AI and machine learning — reading papers, testing ideas, and building systems. A place to make understanding explicit, and keep the questions open.
+  socialIcons:
+    - name: github
+      url: https://github.com/shannonycj
+    - name: rss
+      url: /index.xml
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    threshold: 0.3
+    minMatchCharLength: 2
+    keys: [title, summary, content, tags]
+menu:
+  main:
+    - {name: Posts, url: /posts/, weight: 10}
+    - {name: Series, url: /series/, weight: 20}
+    - {name: Archive, url: /archive/, weight: 30}
+    - {name: Tags, url: /tags/, weight: 40}
+    - {name: Search, url: /search/, weight: 50}
+    - {name: About, url: /about/, weight: 60}
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)'], ['$', '$']]
+  highlight:
+    noClasses: false
+    lineNos: false
+    guessSyntax: false
