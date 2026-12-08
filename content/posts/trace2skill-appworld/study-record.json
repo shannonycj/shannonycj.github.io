@@ -1,0 +1,391 @@
+{
+  "title": "AppWorld Trace2Skill adaptation: accompanying study record",
+  "record_date": "2026-12-08",
+  "experiment_closed": "2026-12-07",
+  "scope": "My AppWorld adaptation, not a replication of upstream results.",
+  "source_repository": "bmk-appworld (local checkout; no public repository URL supplied)",
+  "closeout_commit": "ffbadf06666dd4e4610fd1d2cfa4642c9b5930ae",
+  "protocol": {
+    "training_tasks": 64,
+    "training_scenarios": 36,
+    "evaluation_tasks": 100,
+    "evaluation_scenarios": 100,
+    "task_overlap": 0,
+    "scenario_overlap": 0,
+    "sampling_seed": 20261206,
+    "evaluation_previously_inspected": true,
+    "executions_per_task_per_arm": 1,
+    "max_model_calls_per_task": 200,
+    "max_python_calls_per_task": 300,
+    "candidate_selection": "One combined success/failure candidate per round, frozen before evaluation; no development selection.",
+    "bootstrap": "Paired scenario bootstrap 95% interval; does not estimate repeated-model-run variability.",
+    "model_sampling_and_reasoning_settings": "Not explicitly set; provider defaults.",
+    "roles": [
+      "supervisor",
+      "api-researcher",
+      "app-operator"
+    ],
+    "same_model_used_for_execution_and_refinement_within_round": true,
+    "bootstrap_resamples": 10000,
+    "bootstrap_random_seed": 41
+  },
+  "handwritten_seed": {
+    "root_words_whitespace_count": 947,
+    "tree_sha256": "138eb70c94ea8626e2ad8c377e43f45a098a3f11face35f976c5ad09d99ebf67",
+    "origin": "Harness source and public interface documentation, authored before inspecting execution traces."
+  },
+  "deepseek_no_skill_control": {
+    "succeeded": 80,
+    "tasks": 100,
+    "qwen_no_skill_control_exists": false
+  },
+  "rounds": [
+    {
+      "label": "DeepSeek",
+      "configured_model": "deepseek:deepseek-flash",
+      "study_id": "skill-study-20261206T092844Z-4e437081",
+      "training_passes": 47,
+      "accepted_lessons": 168,
+      "nonempty_proposals": 62,
+      "verified_failure_replays": 16,
+      "candidate_root_words": 2629,
+      "candidate_tree_sha256": "2da7c750f90b1f225f31805feb8e28ffb822d434540a5606b364f872bcc6d1e4",
+      "initial_passes": 87,
+      "candidate_passes": 90,
+      "gains": 8,
+      "losses": 5,
+      "both_pass": 82,
+      "both_fail": 5,
+      "delta_percentage_points": 3.0,
+      "scenario_bootstrap_95_ci_percentage_points": [
+        -4.0,
+        10.0
+      ],
+      "initial_metrics": {
+        "model_calls": 4091,
+        "input_tokens": 46285953,
+        "output_tokens": 1349782,
+        "total_tokens": 47635735,
+        "tool_calls": 4052,
+        "delegations": 202,
+        "python_calls": 3216
+      },
+      "candidate_metrics": {
+        "model_calls": 4135,
+        "input_tokens": 56496897,
+        "output_tokens": 1414481,
+        "total_tokens": 57911378,
+        "tool_calls": 4104,
+        "delegations": 196,
+        "python_calls": 3272
+      },
+      "refinement_usage": {
+        "model_responses": 210,
+        "input_tokens": 4409532,
+        "output_tokens": 672027,
+        "total_tokens": 5081559,
+        "call_errors": 0
+      },
+      "report_relative_path": "experiments/studies/skill-study-20261206T092844Z-4e437081/report.json",
+      "evaluation_token_change_percent": 21.6,
+      "model_identity_audit": {
+        "date": "2026-12-08",
+        "execution_sampling": "First recorded model response per episode event file; not an all-response audit.",
+        "execution": {
+          "training": {
+            "run_id": "challenge64-initial-training-20261206T082132Z-6047eae493",
+            "episode_event_files": 64,
+            "response_model_name_counts": {
+              "deepseek-flash": 64
+            },
+            "system_fingerprint_counts": {
+              "bc19ba97cbe016479903222bb1578db6": 64
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/challenge64-initial-training-20261206T082132Z-6047eae493/episodes/099174d_1/20261206T084140892630Z-745f2331/events.jsonl",
+              "event_id": "f128db14c848475ba45355efd5658274",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "deepseek-flash",
+              "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+            }
+          },
+          "initial_evaluation": {
+            "run_id": "challenge64-initial-control-20261206T082132Z-f3eff78933",
+            "episode_event_files": 100,
+            "response_model_name_counts": {
+              "deepseek-flash": 100
+            },
+            "system_fingerprint_counts": {
+              "bc19ba97cbe016479903222bb1578db6": 100
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/challenge64-initial-control-20261206T082132Z-f3eff78933/episodes/07bb666_1/20261206T082202074260Z-8f6d022c/events.jsonl",
+              "event_id": "d6e9cccdc9394c49a42ecb01fc52bf30",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "deepseek-flash",
+              "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+            }
+          },
+          "candidate_evaluation": {
+            "run_id": "trace2skill-test-candidate-20261206T092847Z-3a95e924c1",
+            "episode_event_files": 100,
+            "response_model_name_counts": {
+              "deepseek-flash": 100
+            },
+            "system_fingerprint_counts": {
+              "bc19ba97cbe016479903222bb1578db6": 100
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/trace2skill-test-candidate-20261206T092847Z-3a95e924c1/episodes/07bb666_1/20261206T092959932372Z-ce950457/events.jsonl",
+              "event_id": "3813daff924b47a1b4b8186e6ac2c403",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "deepseek-flash",
+              "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+            }
+          }
+        },
+        "refinement": {
+          "refinement_id": "trace2skill-combined-20261206T090717Z-0c497cc8",
+          "scope": "All saved response.json files.",
+          "response_model_name_counts": {
+            "deepseek-flash": 210
+          },
+          "system_fingerprint_counts": {
+            "bc19ba97cbe016479903222bb1578db6": 210
+          }
+        }
+      },
+      "display_model_name": "DeepSeek-V4.1-Flash-1017",
+      "figure_label": "DeepSeek\nV4.1-Flash-1017",
+      "model_identity_basis": "Saved responses identify deepseek-flash; the full checkpoint name is inferred from the provider-documented alias mapping and October 17, 2026 changelog. No immutable checkpoint identifier was pinned in the experiment.",
+      "model_identity_sources": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ]
+    },
+    {
+      "label": "Qwen",
+      "configured_model": "openai:qwen/qwen4-35b-a3b",
+      "study_id": "skill-study-20261206T143934Z-b6798d2c",
+      "training_passes": 57,
+      "accepted_lessons": 169,
+      "nonempty_proposals": 60,
+      "verified_failure_replays": 7,
+      "candidate_root_words": 2886,
+      "candidate_tree_sha256": "62f86969ef2546f45ecb508be8b3d0ab517e1da25ddc4c86475234bf9573a9e6",
+      "initial_passes": 88,
+      "candidate_passes": 85,
+      "gains": 2,
+      "losses": 5,
+      "both_pass": 83,
+      "both_fail": 10,
+      "delta_percentage_points": -3.0,
+      "scenario_bootstrap_95_ci_percentage_points": [
+        -8.0,
+        2.0
+      ],
+      "initial_metrics": {
+        "model_calls": 3917,
+        "input_tokens": 38907401,
+        "output_tokens": 757764,
+        "total_tokens": 39665165,
+        "tool_calls": 3962,
+        "delegations": 202,
+        "python_calls": 3066
+      },
+      "candidate_metrics": {
+        "model_calls": 3816,
+        "input_tokens": 44374717,
+        "output_tokens": 794279,
+        "total_tokens": 45168996,
+        "tool_calls": 3879,
+        "delegations": 198,
+        "python_calls": 2992
+      },
+      "refinement_usage": {
+        "model_responses": 179,
+        "input_tokens": 2419495,
+        "output_tokens": 885948,
+        "total_tokens": 3305443,
+        "call_errors": 0
+      },
+      "report_relative_path": "experiments/studies/skill-study-20261206T143934Z-b6798d2c/report.json",
+      "evaluation_token_change_percent": 13.9,
+      "model_identity_audit": {
+        "date": "2026-12-08",
+        "execution_sampling": "First recorded model response per episode event file; not an all-response audit.",
+        "execution": {
+          "training": {
+            "run_id": "challenge64-qwen4-training-20261206T135633Z-601912bc0c",
+            "episode_event_files": 64,
+            "response_model_name_counts": {
+              "qwen/qwen4-35b-a3b": 64
+            },
+            "system_fingerprint_counts": {
+              "None": 64
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/challenge64-qwen4-training-20261206T135633Z-601912bc0c/episodes/099174d_1/20261206T140950751678Z-dec19748/events.jsonl",
+              "event_id": "6b2ca359c0414283a591fa2cb9fba431",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "qwen/qwen4-35b-a3b",
+              "system_fingerprint": null
+            }
+          },
+          "initial_evaluation": {
+            "run_id": "challenge64-qwen4-control-20261206T135634Z-bea8083acf",
+            "episode_event_files": 100,
+            "response_model_name_counts": {
+              "qwen/qwen4-35b-a3b": 100
+            },
+            "system_fingerprint_counts": {
+              "None": 100
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/challenge64-qwen4-control-20261206T135634Z-bea8083acf/episodes/07bb666_1/20261206T135746157840Z-b0fa339d/events.jsonl",
+              "event_id": "a2b05b14181e4e09acffc6ecf32671b1",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "qwen/qwen4-35b-a3b",
+              "system_fingerprint": null
+            }
+          },
+          "candidate_evaluation": {
+            "run_id": "trace2skill-test-candidate-20261206T143942Z-0376139bdd",
+            "episode_event_files": 100,
+            "response_model_name_counts": {
+              "qwen/qwen4-35b-a3b": 100
+            },
+            "system_fingerprint_counts": {
+              "None": 92,
+              "vllm-0.1.dev26393+gf247de72b-eefeac27": 8
+            },
+            "example": {
+              "relative_event_file": "experiments/runs/trace2skill-test-candidate-20261206T143942Z-0376139bdd/episodes/07bb666_1/20261206T144031979123Z-d955e6e6/events.jsonl",
+              "event_id": "37ad089ae8b64786b1b18e3f8310803f",
+              "timestamp": "2023-05-18T12:00:00+00:00",
+              "model_name": "qwen/qwen4-35b-a3b",
+              "system_fingerprint": null
+            }
+          }
+        },
+        "refinement": {
+          "refinement_id": "trace2skill-combined-20261206T142105Z-8bd717db",
+          "scope": "All saved response.json files.",
+          "response_model_name_counts": {
+            "qwen/qwen4-35b-a3b": 179
+          },
+          "system_fingerprint_counts": {
+            "None": 178,
+            "fp1-nst-nes": 1
+          }
+        }
+      },
+      "display_model_name": "Qwen4-35B-A3B",
+      "figure_label": "Qwen4\n35B-A3B",
+      "parameters": {
+        "total_billions": 35,
+        "active_billions": 3
+      },
+      "model_identity_basis": "Both frozen configuration and saved response metadata identify qwen/qwen4-35b-a3b, routed through OpenRouter. No model-weight revision or serving precision is pinned.",
+      "model_identity_sources": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "relative_path": "experiments/studies/skill-study-20261206T092844Z-4e437081/report.json",
+      "sha256": "836485f51b3f185aa690c3a09c2dbdf40becf366e75421be5dbea77f30490e17",
+      "distributed": false
+    },
+    {
+      "relative_path": "experiments/studies/skill-study-20261206T143934Z-b6798d2c/report.json",
+      "sha256": "023b2b14d103289b01584e1a024b57e058a27dda4d63472f6cb334931c97ce92",
+      "distributed": false
+    },
+    {
+      "relative_path": "docs/experiments/trace2skill-closeout-2026-12-07.md",
+      "sha256": "f4a5e59d52b9ab205acca1137acf9dd983ef60f35fd3026ff69a3f7dc6e1d92f",
+      "distributed": false
+    },
+    {
+      "relative_path": "docs/experiments/trace2skill-challenge64-2026-12-06.md",
+      "sha256": "5165340702545ce395e676741ab3f16bbc20ff6934930c407044be0bd14fe1f7",
+      "distributed": false
+    },
+    {
+      "relative_path": "docs/experiments/trace2skill-challenge64-case-analysis-2026-12-06.md",
+      "sha256": "e0163984c8f2a7c107fffb6af73bba5da2f96ce4d1d43a40f52696b0a1f79d35",
+      "distributed": false
+    },
+    {
+      "relative_path": "docs/experiments/trace2skill-qwen4-case-analysis-2026-12-07.md",
+      "sha256": "69c14e75569d4e6c21b4b0588e8e011896674a86e42ecac86e52f61b3d91cb49",
+      "distributed": false
+    },
+    {
+      "relative_path": "docs/experiments/deepagent-no-skill-2026-12-06.md",
+      "sha256": "55b942683bf35ba8cb7ec4a89dbeedd826c96ab6de935de0a4b8c9738d50f8ee",
+      "distributed": false
+    },
+    {
+      "relative_path": "configs/partitions/challenge64-seed20261206.json",
+      "sha256": "ecca3449a127a4817ad6918abca77796ee63c6850a42742509d0cb69687657fe",
+      "distributed": false
+    },
+    {
+      "relative_path": "src/skill_experiments/runtime/reporting.py",
+      "sha256": "c5e6564820d320ab6a829b04878f698ff54027f75b03f2c9d089e09f5eea2380",
+      "distributed": false
+    }
+  ],
+  "limitations": [
+    "No repeated paired trials or sentence-level ablations.",
+    "Known evaluation set; zero overlap is not a fresh untouched holdout.",
+    "Executor and optimizer both change between model rounds.",
+    "Replay verifies corrected source programs, not general instruction transfer.",
+    "Some grader passes have user-facing semantic gaps; raw grades have not been post-hoc adjusted.",
+    "Some subtype-specific model response fields are omitted by serialization.",
+    "Raw traces, benchmark task worlds and frozen run directories are not distributed with this record."
+  ],
+  "historical_round": {
+    "initial_passes": 67,
+    "candidate_passes": 64,
+    "tasks": 100,
+    "interpretation": "Runtime-confounded historical scores; excluded from the main comparison figure."
+  },
+  "qwen_additional_accounting": {
+    "evaluation_provider_reported_usd_initial": 0.58365,
+    "evaluation_provider_reported_usd_candidate": 0.662531,
+    "both_pass_tasks": 83,
+    "both_pass_tokens_millions_initial_rounded": 26.63,
+    "both_pass_tokens_millions_candidate_rounded": 35.62,
+    "both_pass_token_increase_percent_reported": 33.8,
+    "source": "docs/experiments/trace2skill-qwen4-case-analysis-2026-12-07.md",
+    "cost_scope": "Saved inference charges; not total project spending or a current-price estimate."
+  },
+  "illustrated_cases": [
+    {
+      "task_id": "a8f302f_1",
+      "round": "DeepSeek",
+      "observation": "Cart-scoped selection replaces whole-catalog ranking.",
+      "attribution": "Plausible transfer; no sentence-level ablation.",
+      "source": "docs/experiments/trace2skill-challenge64-case-analysis-2026-12-06.md"
+    },
+    {
+      "task_id": "4ac4a8d_2",
+      "round": "DeepSeek",
+      "observation": "Two actual PDF attachments and failed grade become one actual PDF plus a reference and passing grade.",
+      "attribution": "Strong mechanism match with learned reference exception; recipient-side retrieval not tested.",
+      "source": "docs/experiments/trace2skill-challenge64-case-analysis-2026-12-06.md"
+    },
+    {
+      "task_id": "80acbaf_1",
+      "round": "Qwen",
+      "observation": "52-song union saved to main library instead of requested 12-song section; verification uses same wrong union.",
+      "attribution": "Observed scope error; no identified learned rule directly prescribes union.",
+      "source": "docs/experiments/trace2skill-qwen4-case-analysis-2026-12-07.md"
+    }
+  ]
+}

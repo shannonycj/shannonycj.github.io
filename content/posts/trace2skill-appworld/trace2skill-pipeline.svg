@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="568.8pt" viewBox="0 0 720 568.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>My AppWorld Trace2Skill adaptation and its verification boundary</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>My AppWorld Trace2Skill adaptation and its verification boundary</dc:title>
+    <dc:description>My AppWorld Trace2Skill adaptation and its verification boundary</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Chenjie; generated with Matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 568.8
+L 720 568.8
+L 720 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 143.856 158.436
+L 576.144 158.436
+Q 582.3 158.436 582.3 152.3772
+L 582.3 93.8088
+Q 582.3 87.75 576.144 87.75
+L 143.856 87.75
+Q 137.7 87.75 137.7 93.8088
+L 137.7 152.3772
+Q 137.7 158.436 143.856 158.436
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #edf5f2; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 287.877118 156.53564
+Q 240.298842 175.266456 194.281043 193.382937
+" clip-path="url(#p9b3ee5d2f7)" style="fill: none; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 201.408396 194.016061
+L 194.281043 193.382937
+L 199.063955 188.060929
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #596773; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 432.122882 156.53564
+Q 479.701158 175.266456 525.718957 193.382937
+" clip-path="url(#p9b3ee5d2f7)" style="fill: none; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 520.936045 188.060929
+L 525.718957 193.382937
+L 518.591604 194.016061
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #596773; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 34.416 299.808
+L 329.904 299.808
+Q 336.06 299.808 336.06 293.7492
+L 336.06 198.1548
+Q 336.06 192.096 329.904 192.096
+L 34.416 192.096
+Q 28.26 192.096 28.26 198.1548
+L 28.26 293.7492
+Q 28.26 299.808 34.416 299.808
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #edf5f2; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 390.096 299.808
+L 685.584 299.808
+Q 691.74 299.808 691.74 293.7492
+L 691.74 198.1548
+Q 691.74 192.096 685.584 192.096
+L 390.096 192.096
+Q 383.94 192.096 383.94 198.1548
+L 383.94 293.7492
+Q 383.94 299.808 390.096 299.808
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #fbf0e9; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 185.771832 298.164712
+Q 226.620459 317.648019 265.955397 336.409351
+" clip-path="url(#p9b3ee5d2f7)" style="fill: none; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 261.556432 330.76585
+L 265.955397 336.409351
+L 258.801217 336.542423
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #596773; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 534.228168 298.164712
+Q 493.379541 317.648019 454.044603 336.409351
+" clip-path="url(#p9b3ee5d2f7)" style="fill: none; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 461.198783 336.542423
+L 454.044603 336.409351
+L 458.443568 330.76585
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #596773; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 123.336 407.52
+L 596.664 407.52
+Q 602.82 407.52 602.82 401.4612
+L 602.82 341.5464
+Q 602.82 335.4876 596.664 335.4876
+L 123.336 335.4876
+Q 117.18 335.4876 117.18 341.5464
+L 117.18 401.4612
+Q 117.18 407.52 123.336 407.52
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #edf5f2; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 360 408.154001
+Q 360 422.665364 360 435.499675
+" clip-path="url(#p9b3ee5d2f7)" style="fill: none; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 363.2 429.099675
+L 360 435.499675
+L 356.8 429.099675
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #596773; stroke: #596773; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 89.136 515.232
+L 630.864 515.232
+Q 637.02 515.232 637.02 509.1732
+L 637.02 443.8728
+Q 637.02 437.814 630.864 437.814
+L 89.136 437.814
+Q 82.98 437.814 82.98 443.8728
+L 82.98 509.1732
+Q 82.98 515.232 89.136 515.232
+z
+" clip-path="url(#p9b3ee5d2f7)" style="fill: #edf5f2; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="24.84" y="33.894" transform="rotate(-0 24.84 33.894)">Learn locally. Consolidate globally. Evaluate afresh.</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596773" x="24.84" y="64.188" transform="rotate(-0 24.84 64.188)">My AppWorld adaptation of the Trace2Skill idea</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="119.343656" transform="rotate(-0 360 119.343656)">Handwritten skill → training executions</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="182.16" y="223.689656" transform="rotate(-0 182.16 223.689656)">Success analyst</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243746" transform="translate(112.453594 248.888987)">Observed procedures</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243746" transform="translate(99.257578 270.298362)">linked to recorded events</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="537.84" y="223.689656" transform="rotate(-0 537.84 223.689656)">Failure analyst</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243746" transform="translate(415.237813 248.888987)">Original fails; corrected replay passes</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243746" transform="translate(443.666172 269.038988)">in separate fresh task worlds</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="367.081256" transform="rotate(-0 360 367.081256)">Independent proposals → hierarchical merge</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="469.407656" transform="rotate(-0 360 469.407656)">Freeze candidate → run agents on evaluation tasks</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="489.534988" transform="rotate(-0 360 489.534988)">Compare task outcomes, regressions, and resource use</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65e3c" x="360" y="543.5064" transform="rotate(-0 360 543.5064)">A passing source replay does not establish transferable prose.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9b3ee5d2f7">
+   <rect x="18" y="17.064" width="684" height="531.828"/>
+  </clipPath>
+ </defs>
+</svg>

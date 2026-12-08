@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="561.6pt" viewBox="0 0 720 561.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Schematic of DeepSeek task 4ac4a8d_2: checker success despite missing original PDF attachment</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Schematic of DeepSeek task 4ac4a8d_2: checker success despite missing original PDF attachment</dc:title>
+    <dc:description>Schematic of DeepSeek task 4ac4a8d_2: checker success despite missing original PDF attachment</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Chenjie; generated with Matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 561.6
+L 720 561.6
+L 720 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 34.416 407.304
+L 333.324 407.304
+Q 339.48 407.304 339.48 401.2452
+L 339.48 113.7888
+Q 339.48 107.73 333.324 107.73
+L 34.416 107.73
+Q 28.26 107.73 28.26 113.7888
+L 28.26 401.2452
+Q 28.26 407.304 34.416 407.304
+z
+" clip-path="url(#pe95f914a6b)" style="fill: #f4f6f7; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 386.676 407.304
+L 685.584 407.304
+Q 691.74 407.304 691.74 401.2452
+L 691.74 113.7888
+Q 691.74 107.73 685.584 107.73
+L 386.676 107.73
+Q 380.52 107.73 380.52 113.7888
+L 380.52 401.2452
+Q 380.52 407.304 386.676 407.304
+z
+" clip-path="url(#pe95f914a6b)" style="fill: #edf5f2; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 63.828 272.664
+L 303.912 272.664
+Q 310.068 272.664 310.068 266.6052
+L 310.068 214.7688
+Q 310.068 208.71 303.912 208.71
+L 63.828 208.71
+Q 57.672 208.71 57.672 214.7688
+L 57.672 266.6052
+Q 57.672 272.664 63.828 272.664
+z
+" clip-path="url(#pe95f914a6b)" style="fill: #ffffff; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 63.828 346.716
+L 303.912 346.716
+Q 310.068 346.716 310.068 340.6572
+L 310.068 288.8208
+Q 310.068 282.762 303.912 282.762
+L 63.828 282.762
+Q 57.672 282.762 57.672 288.8208
+L 57.672 340.6572
+Q 57.672 346.716 63.828 346.716
+z
+" clip-path="url(#pe95f914a6b)" style="fill: #ffffff; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 416.088 272.664
+L 656.172 272.664
+Q 662.328 272.664 662.328 266.6052
+L 662.328 214.7688
+Q 662.328 208.71 656.172 208.71
+L 416.088 208.71
+Q 409.932 208.71 409.932 214.7688
+L 409.932 266.6052
+Q 409.932 272.664 416.088 272.664
+z
+" clip-path="url(#pe95f914a6b)" style="fill: #ffffff; stroke: #c7d3d7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="24.84" y="35.0244" transform="rotate(-0 24.84 35.0244)">When a better grade hides a missing file</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596773" x="24.84" y="67.338" transform="rotate(-0 24.84 67.338)">Request: forward the expense email and add the user's own PDF.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="183.87" y="139.323656" transform="rotate(-0 183.87 139.323656)">Initial execution</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="536.13" y="139.323656" transform="rotate(-0 536.13 139.323656)">Refined execution</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="183.87" y="181.782" transform="rotate(-0 183.87 181.782)">Outgoing email</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="536.13" y="181.782" transform="rotate(-0 536.13 181.782)">Outgoing email</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="183.87" y="240.303656" transform="rotate(-0 183.87 240.303656)">Original expense PDF</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="183.87" y="314.355656" transform="rotate(-0 183.87 314.355656)">User's additional PDF</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="536.13" y="240.303656" transform="rotate(-0 536.13 240.303656)">User's additional PDF</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #b65e3c" transform="translate(451.215625 303.053125)">Original PDF: name + ID</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #b65e3c" transform="translate(450.254219 324.053125)">in quoted body text only</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="183.87" y="382.3956" transform="rotate(-0 183.87 382.3956)">2 actual attachments</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="536.13" y="382.3956" transform="rotate(-0 536.13 382.3956)">1 actual attachment</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65e3c" x="183.87" y="439.6176" transform="rotate(-0 183.87 439.6176)">CHECKER: FAIL</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #28776a" x="536.13" y="439.6176" transform="rotate(-0 536.13 439.6176)">CHECKER: PASS</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #596773" transform="translate(87.955391 466.833684)">Two new attachment records;</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #596773" transform="translate(109.998516 482.437238)">checker expected one.</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #596773" transform="translate(438.563984 466.833684)">Original file omitted; recipient</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #596773" transform="translate(460.098281 482.437238)">access not established.</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65e3c" x="360" y="527.1336" transform="rotate(-0 360 527.1336)">Observed grade improvement ≠ verified delivery of both documents</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe95f914a6b">
+   <rect x="18" y="16.848" width="684" height="525.096"/>
+  </clipPath>
+ </defs>
+</svg>
