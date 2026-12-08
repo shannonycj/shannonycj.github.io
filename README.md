@@ -45,6 +45,12 @@ Articles live in page bundles: `content/posts/<slug>/index.md`. Put article imag
 
 New articles start with `draft: true`. Add a descriptive title, summary, date, tags, and one primary category: **Study**, **Experiments**, **Engineering**, or **Thoughts**. Set `draft: false` only when ready. Future-dated articles are excluded by default. Add `series: [Transformer Notes]` (or any shared name) to connect articles; Hugo generates Series pages automatically. Series lists use newest-first order; read from the earliest date for a sequential introduction.
 
+### Publication and update dates
+
+Every article shows **Published** and **Last updated** in its header and article listings. Keep `date` as the publication date. The update date comes from the most recent Git commit affecting that Markdown file; the deployment workflow fetches full history so a rebuild or theme change does not reset article dates. Uncommitted edits do not change the Git-derived date.
+
+For an editorial override, add `lastmod: 2026-12-08T21:00:00+08:00` to front matter. Without an override or Git history, the date falls back to the publication date. The displayed update date never precedes publication. Do not add a fixed `lastmod` to article archetypes, since it would prevent automatic updates. Undated pages, such as About, show only their last update date.
+
 ### Equations and diagrams
 
 Set `math: true` in front matter. Use `$x^2$` or `\(x^2\)` inline, and `$$ ... $$` or `\[ ... \]` for display equations. LaTeX syntax is rendered by KaTeX; a full TeX document/compiler is not included. Escape literal dollar signs as `\$` in math-enabled writing.

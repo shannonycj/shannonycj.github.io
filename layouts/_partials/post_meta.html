@@ -1,0 +1,27 @@
+{{- $meta := slice -}}
+{{- $format := default ":date_long" site.Params.DateFormat -}}
+{{- $published := .PublishDate -}}
+{{- if $published.IsZero }}{{ $published = .Date }}{{ end -}}
+
+{{- if not $published.IsZero -}}
+  {{- $meta = $meta | append (printf "<span>Published: <time datetime='%s'>%s</time></span>" ($published.Format "2006-01-02T15:04:05-07:00") ($published | time.Format $format)) -}}
+{{- end -}}
+
+{{- $updated := .Lastmod -}}
+{{- if $updated.Before $published }}{{ $updated = $published }}{{ end -}}
+{{- if not $updated.IsZero -}}
+  {{- $meta = $meta | append (printf "<span>Last updated: <time datetime='%s'>%s</time></span>" ($updated.Format "2006-01-02T15:04:05-07:00") ($updated | time.Format $format)) -}}
+{{- end -}}
+
+{{- if (.Param "ShowReadingTime") -}}
+  {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) -}}
+{{- end -}}
+{{- if (.Param "ShowWordCount") -}}
+  {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "words" .WordCount | default (printf "%d words" .WordCount))) -}}
+{{- end -}}
+{{- if not (.Param "hideAuthor") -}}
+  {{- with (partial "author.html" .) }}
+    {{- $meta = $meta | append (printf "<span>%s</span>" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $meta }}{{ delimit . "&nbsp;·&nbsp;" | safeHTML }}{{ end -}}

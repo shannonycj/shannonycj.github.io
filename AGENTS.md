@@ -19,6 +19,7 @@ This is Chenjie's personal AI/ML research blog. Use Hugo and PaperMod; keep depe
 - Start from the `study`, `experiment`, `engineering`, or `thought` archetype. New articles are drafts.
 - Use one primary category: Study, Experiments, Engineering, or Thoughts. Use tags for concepts and series for connected articles.
 - Supply title, date, description/summary, and explicit draft status. Avoid changing published URLs casually.
+- Preserve the original publication date when revising a note. Last updated is automatic from Git history; set `lastmod` only for an intentional editorial override. Keep full checkout history in CI, and do not freeze `lastmod` in archetypes.
 - Enable equations with `math: true`; use Mermaid fences for diagrams. Leave raw HTML disabled unless a reviewed requirement needs it.
 - Cite primary sources when presenting technical claims. Keep assumptions and limitations visible.
 

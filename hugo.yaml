@@ -4,6 +4,9 @@ title: Chenjie's Lab Notes
 theme: PaperMod
 timeZone: Asia/Singapore
 enableRobotsTXT: true
+enableGitInfo: true
+frontmatter:
+  lastmod: [lastmod, ':git', date, publishdate]
 pagination:
   pagerSize: 10
 taxonomies:
