@@ -82,7 +82,7 @@ def pipeline():
     ax.text(0.1, 7.65, "Learn locally. Consolidate globally. Evaluate afresh.",
             fontsize=19, weight="bold")
     ax.text(0.1, 7.2, "My AppWorld adaptation of the Trace2Skill idea", color=MUTED)
-    box(ax, 1.8, 5.85, 6.4, 0.95, "Handwritten skill → training executions")
+    box(ax, 1.8, 5.85, 6.4, 0.95, "Initial skill → training executions")
     arrow(ax, (4, 5.85), (2.5, 5.25))
     arrow(ax, (6, 5.85), (7.5, 5.25))
     box(ax, 0.2, 3.75, 4.4, 1.5, "Success analyst",
@@ -109,7 +109,7 @@ def results():
                  y=0.97, ha="left", fontsize=20, weight="bold")
     fig.text(0.07, 0.91, "100 tasks per arm · one execution per task · repaired runtime", color=MUTED)
     ax = axes[0]
-    ax.set_title("A  Paired accuracy difference (refined − handwritten)", loc="left", fontsize=15, pad=22)
+    ax.set_title("A  Paired accuracy difference (refined − initial skill)", loc="left", fontsize=15, pad=22)
     for row, item in zip([1, 0], rounds):
         delta = item["delta_percentage_points"]
         low, high = item["scenario_bootstrap_95_ci_percentage_points"]
@@ -129,7 +129,7 @@ def results():
         initial = item["initial_metrics"]["total_tokens"] / 1e6
         candidate = item["candidate_metrics"]["total_tokens"] / 1e6
         ax.barh(row + 0.17, initial, height=0.28, color=LINE,
-                label="Handwritten" if row == 1 else None)
+                label="Initial skill" if row == 1 else None)
         ax.barh(row - 0.17, candidate, height=0.28, color=GREEN,
                 label="Refined" if row == 1 else None)
         ax.text(initial + 0.6, row + 0.17, f"{initial:.2f}M", va="center", fontsize=13)

@@ -34,17 +34,17 @@ Skills are one component of the agent harness. My experiment uses Trace2Skill to
 
 The procedure separates **local diagnosis** from **global consolidation**. Diagnosis inspects one execution and proposes local changes from that trace. Consolidation compares proposals from many executions and merges them into one skill directory. Each trace contributes a proposal; it does not rewrite the skill by itself.
 
+In my implementation, that split is the following pipeline. It still uses one initial skill.
+
+[![My AppWorld pipeline: an initial skill generates training traces; successes supply evidence-linked procedures, failures require original-fail and corrected-pass replay; independent proposals are merged into a frozen candidate for fresh agent evaluation.](trace2skill-pipeline.svg)](trace2skill-pipeline.svg)
+
+*Figure 1. My AppWorld adaptation. Replay checks whether a corrected program passes on the source task. The final evaluation is a new agent run with the candidate skill.*
+
 ### The method refines one initial skill
 
 Trace2Skill refines a skill. It does not create one. Both modes start from an initial skill, S_0. What the paper calls skill creation still begins from a draft written from parametric knowledge, and that draft is the S_0. Without an S_0, the procedure has nothing to update.
 
-Requiring one S_0 is a strong assumption, and it limits practical use. The method treats the tasks as associated with that skill: one S_0 is what solves them. A collection of tasks may instead belong to a library of skills. Which skill a task belongs to, and which skill a trace should update, then have to be decided. Boundary detection and causal attribution are part of that decision.
-
-In my implementation, that separation becomes the following pipeline:
-
-[![My AppWorld pipeline: a handwritten skill generates training traces; successes supply evidence-linked procedures, failures require original-fail and corrected-pass replay; independent proposals are merged into a frozen candidate for fresh agent evaluation.](trace2skill-pipeline.svg)](trace2skill-pipeline.svg)
-
-*Figure 1. My AppWorld adaptation. Replay checks whether a corrected program passes on the source task. The final evaluation is a new agent run with the candidate skill.*
+Requiring one S_0 is a strong assumption, and it limits practical use. The method treats the tasks as associated with that skill: one S_0 is what solves them. A collection of tasks may instead belong to a library of skills. Which skill a task belongs to, and which skill a trace should update, then have to be decided. Boundary detection and causal attribution are part of that decision. My AppWorld run does not do that. It updates one initial skill.
 
 ### Successful traces: extract candidate lessons
 
@@ -60,7 +60,7 @@ The replay accepts the lesson when a corrected program passes on the source task
 
 ### Consolidation: turn proposals into one candidate
 
-Each accepted analysis proposes edits against the same frozen seed. My merger combines proposals in a stable hierarchy, with up to four proposals per merge batch. Deterministic checks restrict changes to Markdown, validate edit anchors and references, and enforce size limits. The result is a separate, immutable candidate; the handwritten seed remains intact.
+Each accepted analysis proposes edits against the same frozen seed. My merger combines proposals in a stable hierarchy, with up to four proposals per merge batch. Deterministic checks restrict changes to Markdown, validate edit anchors and references, and enforce size limits. The result is a separate, immutable candidate; the initial skill remains intact.
 
 The merger receives the seed and the proposed edits, not the original task or trace. The same lesson can be worded in more than one way, and the merger may not recognize those proposals as duplicates. It also cannot determine the boundary of a proposal. A proposal can fix the task it came from and harm other tasks, and nothing in the merger's input shows where that proposal stops applying.
 
@@ -68,13 +68,13 @@ The merger receives the seed and the proposed edits, not the original task or tr
 
 [AppWorld](https://aclanthology.org/2024.acl-long.850/) provides simulated apps and people for interactive coding agents. Agents use APIs to complete tasks across activities such as shopping, email, music, payments, and file handling. Its programmatic evaluator checks resulting state and unintended changes, rather than relying only on a final natural-language answer.
 
-I built a custom AppWorld implementation of the Trace2Skill idea. I did not transplant the upstream spreadsheet runtime. My task-solving harness used [DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview) with three roles: a supervisor, an API researcher, and an app operator, sharing a Python execution environment. Each role could load the skill. The seed was written from harness source and interface documentation before examining execution traces.
+I built a custom AppWorld implementation of the Trace2Skill idea. I did not transplant the upstream spreadsheet runtime. My task-solving harness used [DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview) with three roles: a supervisor, an API researcher, and an app operator, sharing a Python execution environment. Each role could load the skill. Codex drafted the initial skill with GPT 6.1 Sol High from AppWorld's APIs, documentation, and tasks. The draft did not use execution traces.
 
 The main comparisons used the following setup:
 
 | Component | Setup |
 |---|---|
-| Learning mode | One combined success/failure refinement from the handwritten seed |
+| Learning mode | One combined success/failure refinement from the initial skill |
 | Training set | 64 challenge tasks from 36 scenarios; sampling seed `20261206` |
 | Evaluation set | Fixed 100 challenge tasks from 100 other scenarios |
 | Split boundary | Zero task overlap and zero scenario overlap between training and evaluation |
@@ -92,7 +92,7 @@ I kept those scores. They are not a learning comparison, because the runtime was
 
 ## Results
 
-| Model combination | Handwritten skill | Refined skill | Gains / losses | Difference, 95% interval | Evaluation tokens |
+| Model combination | Initial skill | Refined skill | Gains / losses | Difference, 95% interval | Evaluation tokens |
 |---|---:|---:|---:|---:|---:|
 | DeepSeek-V4.1-Flash-1017 | 87/100 | 90/100 | 8 / 5 | +3 pp [−4, +10] | +21.6% |
 | Qwen4-35B-A3B | 88/100 | 85/100 | 2 / 5 | −3 pp [−8, +2] | +13.9% |
@@ -103,7 +103,7 @@ The intervals use paired scenario bootstrap resampling over the tasks in these e
 
 *Figure 2. Paired accuracy change and evaluation-token change. Token totals are the 100-task evaluation arms, excluding training and refinement. M = million tokens.*
 
-A separate repaired-runtime **DeepSeek no-skill control scored 80/100**. The three conditions are therefore 80 without a skill, 87 with the handwritten skill, and 90 with the learned candidate. The ten-point difference from 80 to 90 includes the seed skill's contribution; the refinement-only difference is three points.
+A separate repaired-runtime **DeepSeek no-skill control scored 80/100**. The three conditions are therefore 80 without a skill, 87 with the initial skill, and 90 with the learned candidate. The ten-point difference from 80 to 90 includes the seed skill's contribution; the refinement-only difference is three points.
 
 ### Training repairs
 
@@ -161,9 +161,11 @@ Token counts are not the provider bill. Caching, model price, and request shape 
 
 DeepSeek went from 87 to 90, and Qwen from 88 to 85. Both intervals include zero, and both evaluations used more tokens. In the expense-forwarding case, the checker score improved while the original PDF was left out of the attachments.
 
-I closed the experiment on 7 December 2026. The handwritten skill is still the reference.
+I closed the experiment on 7 December 2026. The initial skill is still the reference.
 
 ## limitations
+
+DeepSeek and Qwen leave limited room for a skill to raise the score. DeepSeek scores 80/100 with no skill. With the initial skill, DeepSeek scores 87 and Qwen scores 88.
 
 The main limitations are one execution per task per arm, a previously inspected evaluation set, no sentence-level ablations, and incomplete causal attribution for several outcome changes. The recorder also omits some subtype-specific model-response fields; independently recorded executed tool spans preserve actions, but planning-only stops are not always fully reconstructable. Offline skill-loading checks establish compatibility, not reliable use in every live episode.
 

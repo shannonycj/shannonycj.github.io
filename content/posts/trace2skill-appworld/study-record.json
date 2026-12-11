@@ -29,10 +29,10 @@
     "bootstrap_resamples": 10000,
     "bootstrap_random_seed": 41
   },
-  "handwritten_seed": {
+  "initial_skill": {
     "root_words_whitespace_count": 947,
     "tree_sha256": "138eb70c94ea8626e2ad8c377e43f45a098a3f11face35f976c5ad09d99ebf67",
-    "origin": "Harness source and public interface documentation, authored before inspecting execution traces."
+    "origin": "Drafted by Codex with GPT 6.1 Sol High from AppWorld APIs, documentation, and tasks. Execution traces were not used."
   },
   "deepseek_no_skill_control": {
     "succeeded": 80,

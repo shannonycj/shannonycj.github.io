@@ -218,7 +218,7 @@ L 676.8 236.341161
     <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b65e3c" x="429.370435" y="201.598291" transform="rotate(-0 429.370435 201.598291)">-3 pp</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="129.6" y="73.616" transform="rotate(-0 129.6 73.616)">A  Paired accuracy difference (refined − handwritten)</text>
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="129.6" y="73.616" transform="rotate(-0 129.6 73.616)">A  Paired accuracy difference (refined − initial skill)</text>
    </g>
   </g>
   <g id="axes_2">
@@ -353,18 +353,18 @@ z
 " style="fill: #c7d3d7"/>
     </g>
     <g id="text_25">
-     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="174" y="389.94819" transform="rotate(-0 174 389.94819)">Handwritten</text>
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="174" y="389.94819" transform="rotate(-0 174 389.94819)">Initial skill</text>
     </g>
     <g id="patch_11">
-     <path d="M 272.079375 389.94819
-L 296.079375 389.94819
-L 296.079375 381.54819
-L 272.079375 381.54819
+     <path d="M 258.219375 389.94819
+L 282.219375 389.94819
+L 282.219375 381.54819
+L 258.219375 381.54819
 z
 " style="fill: #28776a"/>
     </g>
     <g id="text_26">
-     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="305.679375" y="389.94819" transform="rotate(-0 305.679375 389.94819)">Refined</text>
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243746" x="291.819375" y="389.94819" transform="rotate(-0 291.819375 389.94819)">Refined</text>
     </g>
    </g>
   </g>

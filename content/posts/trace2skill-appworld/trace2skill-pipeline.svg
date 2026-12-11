@@ -153,7 +153,7 @@ z
     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596773" x="24.84" y="64.188" transform="rotate(-0 24.84 64.188)">My AppWorld adaptation of the Trace2Skill idea</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="119.343656" transform="rotate(-0 360 119.343656)">Handwritten skill → training executions</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="360" y="119.343656" transform="rotate(-0 360 119.343656)">Initial skill → training executions</text>
    </g>
    <g id="text_4">
     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243746" x="182.16" y="223.689656" transform="rotate(-0 182.16 223.689656)">Success analyst</text>
