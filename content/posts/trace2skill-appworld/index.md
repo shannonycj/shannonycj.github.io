@@ -12,25 +12,33 @@ math: false
 draft: false
 ---
 
-I am learning about recursive self-improvement (RSI), using [*The Path to Recursive Self-Improving Agents*](https://self-improving-agent.com/) to organize my reading and experiments. Following its taxonomy, I place Trace2Skill at **L3: programmatic self-improvement**, within **agent harness self-improvement**. It proposes, applies, and evaluates skill updates through a fixed improvement procedure.
+I am learning about recursive self-improvement (RSI), using [*The Path to Recursive Self-Improving Agents*](https://self-improving-agent.com/) to organize my reading and experiments. Following its taxonomy, Trace2Skill should be at **L3: programmatic self-improvement**. It proposes, applies, and evaluates skill updates through a **fixed** improvement procedure (that's why it's not L4-recursive).
 
 This note records my study of Trace2Skill, my implementation of an AppWorld adaptation, and what I learned from the experiments.
 
-The results were mixed. In the two comparisons using my repaired runtime, refinement changed task success from **87 to 90 out of 100 with DeepSeek-V4.1-Flash-1017**, and **88 to 85 with Qwen4-35B-A3B**. Both comparisons used more tokens after refinement. Neither established a reliable accuracy improvement. The most useful findings came from inspecting how the outcomes changed: local repairs sometimes suggested useful procedures, but they also exposed missing applicability conditions and weaknesses in what the evaluator rewarded.
+In the two comparisons, refinement changed task success from **87 to 90 out of 100 with DeepSeek-V4.1-Flash-1017**, and **88 to 85 with Qwen4-35B-A3B**.
+- Both comparisons used more tokens after refinement.
+- Neither established a reliable accuracy improvement.
 
-This is an adaptation study, rather than a replication of the original paper's experiments. All measurements and case descriptions below come from the completed AppWorld study; the accompanying [study record](study-record.json) preserves their provenance.
+**This is an adaptation study, rather than a replication of the original paper's experiments.**
 
 ## The harness layer
 
-Lilian Weng's [*Harness Engineering for Self-Improvement*](https://lilianweng.github.io/posts/2026-07-04-harness/) provides a useful framing: the system surrounding a model determines how it plans, uses tools, manages context, and evaluates its work. That makes the harness a possible object of optimization, alongside model training. Her discussion also emphasizes observability and keeping evaluation outside the system being optimized.
+Lilian Weng's [*Harness Engineering for Self-Improvement*](https://lilianweng.github.io/posts/2026-07-04-harness/) provides a useful framing: agent = foundation model(s) + harness. That makes the harness a possible object of optimization, alongside model training. Her discussion also emphasizes observability and keeping evaluation outside the system being optimized.
 
 Skills are one component of the agent harness. My experiment uses Trace2Skill to update that component while keeping the model weights fixed.
 
 ## What Trace2Skill proposes
 
-[Ni et al.'s Trace2Skill](https://arxiv.org/abs/2603.25158v5) learns skill updates from a pool of execution trajectories. It supports deepening an existing skill and creating a skill from a weak initial draft. Trajectories are analyzed independently, local changes are proposed, and those proposals are consolidated into one skill directory. The paper reports experiments across office workflows, mathematical reasoning, and visual question answering, including transfer across models and settings. The [official released code](https://github.com/Qwen-Applications/Trace2Skill) focuses on the spreadsheet implementation.
+[Ni et al.'s Trace2Skill](https://arxiv.org/abs/2603.25158v5) learns skill updates from a pool of execution trajectories. The paper describes two starting points: deepening a human-written skill, and revising a weak draft generated from the model's parametric knowledge. Trajectories are analyzed independently, local changes are proposed, and those proposals are consolidated into one skill directory. The paper reports experiments across office workflows, mathematical reasoning, and visual question answering, including transfer across models and settings. The [official released code](https://github.com/Qwen-Applications/Trace2Skill) focuses on the spreadsheet implementation.
 
-I find the separation between **local diagnosis** and **global consolidation** particularly useful. One analyst can focus on the details of a single execution; the consolidation stage can compare proposals across many executions. This avoids repeatedly rewriting the whole skill after each individual trace, where later examples may overwrite earlier lessons.
+The procedure separates **local diagnosis** from **global consolidation**. Diagnosis inspects one execution and proposes local changes from that trace. Consolidation compares proposals from many executions and merges them into one skill directory. Each trace contributes a proposal; it does not rewrite the skill by itself.
+
+### The method refines one initial skill
+
+Trace2Skill refines a skill. It does not create one. Both modes start from an initial skill, S_0. What the paper calls skill creation still begins from a draft written from parametric knowledge, and that draft is the S_0. Without an S_0, the procedure has nothing to update.
+
+Requiring one S_0 is a strong assumption, and it limits practical use. The method treats the tasks as associated with that skill: one S_0 is what solves them. A collection of tasks may instead belong to a library of skills. Which skill a task belongs to, and which skill a trace should update, then have to be decided. Boundary detection and causal attribution are part of that decision.
 
 In my implementation, that separation becomes the following pipeline:
 
@@ -38,29 +46,29 @@ In my implementation, that separation becomes the following pipeline:
 
 *Figure 1. My AppWorld adaptation. Replay verification applies to corrected source programs. The final evaluation runs agents with the candidate skill; these are different tests. Select any figure to open it at full size.*
 
-### Successful traces: identify useful procedures
+### Successful traces: extract candidate lessons
 
-The success analyst receives an execution and the seed skill. It extracts candidate lessons tied to recorded events. This can make a vague instruction more operational: inspect detail records before ranking products, retain app-specific identifiers, or paginate before modifying a collection.
+The success analyst receives an execution and the seed skill. It extracts candidate lessons tied to recorded events, such as inspecting detail records before ranking products, retaining app-specific identifiers, or paginating before modifying a collection.
 
-A passing trace establishes that a procedure occurred in a successful execution. It does not establish that every step was necessary, that the procedure was efficient, or that adding it to the skill will help another task.
+**A successful trace does not show that an extracted lesson was necessary, useful, or part of what made the run succeed.** The lesson is only something written down from events in a passing execution. The task may have succeeded for other reasons.
 
 ### Failed traces: diagnose and repair locally
 
-The failure analyst can inspect APIs in isolated training worlds and propose bounded corrections to the executed Python sequence. I accept failure lessons only when the original sequence fails and a corrected sequence passes in fresh-world replays. Lessons must cite actual recorded events; an analysis with nonexistent event IDs is rejected.
+The failure analyst can inspect APIs in isolated training worlds and propose bounded corrections to the executed Python sequence. Failure lessons are accepted only when the original sequence fails and a corrected sequence passes in fresh-world replays. Lessons must cite actual recorded events; an analysis with nonexistent event IDs is rejected.
 
-This is a stronger grounding requirement than asking a model to explain a failure from a final error message. But it verifies a **program repair on the source task**. It does not verify that the eventual prose instruction will induce that repair in a fresh agent execution.
+This is a stronger grounding requirement than asking a model to explain a failure from a final error message. But it verifies a **program repair on the source task**. It does not verify that the eventual prose instruction will induce that repair in a fresh agent execution. The lesson is also local. It can fix the task under analysis and harm other tasks, and neither the failure analyst nor the merger sees that risk. A proposal can be written too generally: it repairs the current task, then causes failures on other tasks that would not have happened without it.
 
 ### Consolidation: turn proposals into one candidate
 
 Each accepted analysis proposes edits against the same frozen seed. My merger combines proposals in a stable hierarchy, with up to four proposals per merge batch. Deterministic checks restrict changes to Markdown, validate edit anchors and references, and enforce size limits. The result is a separate, immutable candidate; the handwritten seed remains intact.
 
-These checks make the editing process auditable. They do not establish that two syntactically compatible lessons have compatible meanings. In my implementation, the merger receives the seed and proposal reasoning and edits, rather than structured applicability conditions, counterexamples, and independently verified postconditions. Important qualifications can be lost as evidence is compressed into instructions.
+The merger receives the seed and the proposed edits, not the original task or trace. The same lesson can be worded in more than one way, and the merger may not recognize those proposals as duplicates. It also cannot determine the boundary of a proposal. A proposal can fix the task it came from and harm other tasks, and nothing in the merger's input shows where that proposal stops applying.
 
 ## The AppWorld experiment
 
 [AppWorld](https://aclanthology.org/2024.acl-long.850/) provides simulated apps and people for interactive coding agents. Agents use APIs to complete tasks across activities such as shopping, email, music, payments, and file handling. Its programmatic evaluator checks resulting state and unintended changes, rather than relying only on a final natural-language answer.
 
-I built a custom AppWorld implementation of the Trace2Skill idea. I did not transplant the upstream spreadsheet runtime. My task-solving harness used DeepAgents with three roles: a supervisor, an API researcher, and an app operator, sharing a Python execution environment. Each role could load the skill. The seed was written from harness source and interface documentation before examining execution traces.
+I built a custom AppWorld implementation of the Trace2Skill idea. I did not transplant the upstream spreadsheet runtime. My task-solving harness used [DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview) with three roles: a supervisor, an API researcher, and an app operator, sharing a Python execution environment. Each role could load the skill. The seed was written from harness source and interface documentation before examining execution traces.
 
 The main comparisons used the following setup:
 
@@ -75,12 +83,6 @@ The main comparisons used the following setup:
 | Per-task limits | 200 model calls and 300 Python calls across all roles |
 | Candidate selection | One frozen candidate per round; no development-based selection in these rounds |
 | Evaluation repetitions | One execution per task per arm |
-
-The saved response metadata confirms `deepseek-flash` and `qwen/qwen4-35b-a3b`. The full DeepSeek checkpoint name follows the provider's [17 October 2026 release mapping](https://api-docs.deepseek.com/updates/); the experiment used the API alias rather than pinning an immutable checkpoint. The [study record](study-record.json) distinguishes the recorded identifiers from this documented mapping.
-
-Related variants belong to the same scenario, so excluding only identical task IDs would have left a route for closely related training examples to overlap evaluation. I excluded entire evaluation scenarios when sampling training tasks.
-
-There is still an important qualification: **the fixed evaluation set had already been inspected in an earlier round**. Evaluation traces and outcomes were excluded from these refinements, but these are comparisons on a known set, not results on a newly untouched holdout. Both model rounds began from the same handwritten seed; Qwen did not refine the DeepSeek candidate.
 
 ### A runtime lesson before a learning result
 
@@ -101,15 +103,13 @@ The intervals use paired scenario bootstrap resampling. They describe uncertaint
 
 *Figure 2. Accuracy changes are uncertain in both directions; token overhead is observed in both saved comparisons. Token totals cover the 100-task evaluation arms, excluding training and refinement. M = million tokens.*
 
-A separate repaired-runtime **DeepSeek no-skill control scored 80/100**. The three conditions are therefore 80 without a skill, 87 with the handwritten skill, and 90 with the learned candidate. The ten-point difference from 80 to 90 includes the seed skill's contribution; the refinement-only difference is three points. There is no Qwen no-skill control.
-
-The two model rounds also change both the optimizer and executor. Their opposite score changes do not isolate whether one model is a better skill writer, a better skill user, or simply behaved differently in these executions. These subset results should not be read as official full-benchmark AppWorld scores.
+A separate repaired-runtime **DeepSeek no-skill control scored 80/100**. The three conditions are therefore 80 without a skill, 87 with the handwritten skill, and 90 with the learned candidate. The ten-point difference from 80 to 90 includes the seed skill's contribution; the refinement-only difference is three points.
 
 ### Local repair was easier to establish than transfer
 
 The DeepSeek training collection passed 47 of 64 tasks. Sixteen failures yielded saved original-fail/corrected-pass replays. The Qwen collection passed 57 of 64, and all seven failures yielded such corrections. DeepSeek produced 168 accepted lessons and 62 nonempty proposals; Qwen produced 169 lessons and 60 proposals.
 
-Those counts measure the pipeline's output. Sixteen verified source repairs do not mean that every extracted lesson was independently validated. A correction can change multiple assumptions together, and an analysis can mention an API mistake the original agent had already recovered from. Success-derived lessons introduce a further attribution problem: the surrounding execution may have succeeded for other reasons.
+Those counts measure the pipeline's output. 16 verified source repairs do not mean that every extracted lesson was independently validated. A correction can change multiple assumptions together, and an analysis can mention an API mistake the original agent had already recovered from. Success-derived lessons introduce a further attribution problem: the surrounding execution may have succeeded for other reasons.
 
 ## Three cases that changed how I read the scores
 
@@ -183,13 +183,11 @@ I closed the experiment on 7 December 2026. The handwritten skill remains the re
 
 My main takeaway is to evaluate the whole chain from experience to instruction to behavior. A repaired source program supports one claim. A fresh agent following the proposed lesson supports another. Successful transfer, with preserved task meaning and acceptable cost, requires additional evidence. Trace2Skill offers a useful way to organize that learning process; my AppWorld study shows where its evidence needs to become more explicit.
 
-## Evidence and limitations
-
-The [downloadable study record](study-record.json) includes exact configured model IDs, paired counts, token totals, study identifiers, skill digests, and source-report hashes. The [figure script](generate_figures.py) regenerates the figures from that record using Python and Matplotlib. This note was written from saved artifacts; drafting it involved no new model-backed benchmark runs.
+## limitations
 
 The main limitations are one execution per task per arm, a previously inspected evaluation set, no sentence-level ablations, and incomplete causal attribution for several outcome changes. The recorder also omits some subtype-specific model-response fields; independently recorded executed tool spans preserve actions, but planning-only stops are not always fully reconstructable. Offline skill-loading checks establish compatibility, not reliable use in every live episode.
 
-The underlying reports and implementation were versioned locally. Raw traces, task worlds, and frozen run directories are not included with this post. The accompanying record supports inspection of the reported numbers and provenance, but is not a complete independent reproduction package.
+The underlying reports and implementation were versioned locally. Raw traces, task worlds, and frozen run directories are not included with this post.
 
 ## References
 
@@ -201,10 +199,22 @@ The underlying reports and implementation were versioned locally. Raw traces, ta
 6. DeepSeek. 2026. [*Models & Pricing*](https://api-docs.deepseek.com/quick_start/pricing/) and [*Change Log: DeepSeek-V4.1-Flash-1017 update*](https://api-docs.deepseek.com/updates/), 17 October 2026. API documentation, consulted 8 December 2026 for the alias-to-version mapping.
 7. Qwen Team. 2026. [*Qwen4-35B-A3B model card*](https://huggingface.co/Qwen/Qwen4-35B-A3B). [OpenRouter model listing](https://openrouter.ai/qwen/qwen4-35b-a3b). Consulted 8 December 2026 for the model name and parameter counts.
 
-Download [BibTeX for the references and this note](references.bib).
+## Citation
 
-## Cite this note
+Cited as:
 
-> Chenjie. “Trace2Skill on AppWorld: Study Notes and Experiments.” *Chenjie's Lab Notes*, 8 December 2026. https://shannonycj.github.io/posts/trace2skill-appworld/
+> Chenjie. (Dec 2026). "Trace2Skill on AppWorld: Study Notes and Experiments". Chenjie's Lab Notes.
+> https://shannonycj.github.io/posts/trace2skill-appworld/.
 
-Permalink: [shannonycj.github.io/posts/trace2skill-appworld/](https://shannonycj.github.io/posts/trace2skill-appworld/).
+Or
+
+```bibtex
+@article{chenjie2026trace2skill,
+  title   = "Trace2Skill on AppWorld: Study Notes and Experiments",
+  author  = "Chenjie",
+  journal = "shannonycj.github.io",
+  year    = "2026",
+  month   = "Dec",
+  url     = "https://shannonycj.github.io/posts/trace2skill-appworld/"
+}
+```
