@@ -1,9 +1,9 @@
 ---
 title: 'Trace2Skill on AppWorld: Study Notes and Experiments'
 date: 2026-12-08T23:18:00+08:00
-description: 'A study of Trace2Skill and an AppWorld adaptation: useful failure diagnosis, uncertain transfer, and the hidden costs of longer instructions.'
-subtitle: 'A study of [Trace2Skill](https://arxiv.org/abs/2603.25158v5) and an [AppWorld](https://aclanthology.org/2024.acl-long.850/) adaptation: useful failure diagnosis, uncertain transfer, and the hidden costs of longer instructions.'
-summary: 'Notes from studying Trace2Skill as L3 agent-harness self-improvement and adapting it to AppWorld, with experiment results and lessons about diagnosis, evaluation, and instruction cost.'
+description: 'Notes on an AppWorld adaptation of Trace2Skill. The procedure refines an initial skill. Two comparisons did not show a reliable accuracy change, and both used more tokens.'
+subtitle: 'Notes on an [AppWorld](https://aclanthology.org/2024.acl-long.850/) adaptation of [Trace2Skill](https://arxiv.org/abs/2603.25158v5). The procedure refines an initial skill. Two comparisons did not show a reliable accuracy change, and both used more tokens.'
+summary: 'An AppWorld adaptation of Trace2Skill. Refinement starts from an initial skill. The DeepSeek and Qwen comparisons did not show a reliable accuracy change, and both used more tokens.'
 author: Chenjie
 categories: [Experiments]
 tags: [agents, skills, Trace2Skill, AppWorld, evaluation, harness-engineering]
@@ -44,7 +44,7 @@ In my implementation, that separation becomes the following pipeline:
 
 [![My AppWorld pipeline: a handwritten skill generates training traces; successes supply evidence-linked procedures, failures require original-fail and corrected-pass replay; independent proposals are merged into a frozen candidate for fresh agent evaluation.](trace2skill-pipeline.svg)](trace2skill-pipeline.svg)
 
-*Figure 1. My AppWorld adaptation. Replay verification applies to corrected source programs. The final evaluation runs agents with the candidate skill; these are different tests. Select any figure to open it at full size.*
+*Figure 1. My AppWorld adaptation. Replay checks whether a corrected program passes on the source task. The final evaluation is a new agent run with the candidate skill.*
 
 ### Successful traces: extract candidate lessons
 
@@ -56,7 +56,7 @@ The success analyst receives an execution and the seed skill. It extracts candid
 
 The failure analyst can inspect APIs in isolated training worlds and propose bounded corrections to the executed Python sequence. Failure lessons are accepted only when the original sequence fails and a corrected sequence passes in fresh-world replays. Lessons must cite actual recorded events; an analysis with nonexistent event IDs is rejected.
 
-This is a stronger grounding requirement than asking a model to explain a failure from a final error message. But it verifies a **program repair on the source task**. It does not verify that the eventual prose instruction will induce that repair in a fresh agent execution. The lesson is also local. It can fix the task under analysis and harm other tasks, and neither the failure analyst nor the merger sees that risk. A proposal can be written too generally: it repairs the current task, then causes failures on other tasks that would not have happened without it.
+The replay accepts the lesson when a corrected program passes on the source task. It does not check whether the prose instruction produces that repair in a fresh agent run. The lesson is also local. It can fix the task under analysis and harm other tasks, and neither the failure analyst nor the merger sees that risk. A proposal can be written too generally: it repairs the current task, then causes failures on other tasks that would not have happened without it.
 
 ### Consolidation: turn proposals into one candidate
 
@@ -84,48 +84,48 @@ The main comparisons used the following setup:
 | Candidate selection | One frozen candidate per round; no development-based selection in these rounds |
 | Evaluation repetitions | One execution per task per arm |
 
-### A runtime lesson before a learning result
+### The first round is not a learning result
 
 My first AppWorld round used official train/dev data and recorded a test change from 67 to 64 passes. Subsequent investigation found runtime problems, including checkout timestamp incompatibility and inconsistent task-clock handling during replay. Some earlier initial-skill passes also involved prohibited internal repairs.
 
-I retain those scores as historical records, but they cannot support a clean learning comparison. For the later rounds, runtime corrections were applied and fresh controls were checked for comparability. The change from the earlier 67-pass baseline to the later 87-pass baseline therefore cannot be attributed to a better skill or a better training distribution. The main comparisons here are **87 versus 90** and **88 versus 85** under their respective matched runtime conditions.
+I kept those scores. They are not a learning comparison, because the runtime was wrong. I corrected the runtime and checked new controls before the later rounds. The change from the earlier 67-pass baseline to the later 87-pass baseline cannot be attributed to a better skill or a better training distribution. The main comparisons here are **87 versus 90** and **88 versus 85** under their respective matched runtime conditions.
 
-## Results: a small gain, a small loss, and more context
+## Results
 
 | Model combination | Handwritten skill | Refined skill | Gains / losses | Difference, 95% interval | Evaluation tokens |
 |---|---:|---:|---:|---:|---:|
 | DeepSeek-V4.1-Flash-1017 | 87/100 | 90/100 | 8 / 5 | +3 pp [−4, +10] | +21.6% |
 | Qwen4-35B-A3B | 88/100 | 85/100 | 2 / 5 | −3 pp [−8, +2] | +13.9% |
 
-The intervals use paired scenario bootstrap resampling. They describe uncertainty from the task scenarios represented in these saved executions. They **do not measure variation across repeated model runs**, because I did not perform repeated paired trials. Both intervals include zero. The observations establish neither a reliable positive effect nor a general claim that refinement is harmful.
+The intervals use paired scenario bootstrap resampling over the tasks in these executions. They **do not measure variation across repeated model runs**, because I did not repeat the trials. Both intervals include zero.
 
 [![Paired accuracy differences: DeepSeek plus 3 percentage points, interval minus 4 to plus 10; Qwen minus 3, interval minus 8 to plus 2. Evaluation tokens increase from 47.64 to 57.91 million for DeepSeek and from 39.67 to 45.17 million for Qwen.](appworld-results.svg)](appworld-results.svg)
 
-*Figure 2. Accuracy changes are uncertain in both directions; token overhead is observed in both saved comparisons. Token totals cover the 100-task evaluation arms, excluding training and refinement. M = million tokens.*
+*Figure 2. Paired accuracy change and evaluation-token change. Token totals are the 100-task evaluation arms, excluding training and refinement. M = million tokens.*
 
 A separate repaired-runtime **DeepSeek no-skill control scored 80/100**. The three conditions are therefore 80 without a skill, 87 with the handwritten skill, and 90 with the learned candidate. The ten-point difference from 80 to 90 includes the seed skill's contribution; the refinement-only difference is three points.
 
-### Local repair was easier to establish than transfer
+### Training repairs
 
 The DeepSeek training collection passed 47 of 64 tasks. Sixteen failures yielded saved original-fail/corrected-pass replays. The Qwen collection passed 57 of 64, and all seven failures yielded such corrections. DeepSeek produced 168 accepted lessons and 62 nonempty proposals; Qwen produced 169 lessons and 60 proposals.
 
-Those counts measure the pipeline's output. 16 verified source repairs do not mean that every extracted lesson was independently validated. A correction can change multiple assumptions together, and an analysis can mention an API mistake the original agent had already recovered from. Success-derived lessons introduce a further attribution problem: the surrounding execution may have succeeded for other reasons.
+16 verified source repairs do not mean that every extracted lesson was checked on its own. A correction can change several assumptions at once, and an analysis can mention an API mistake the original agent had already recovered from.
 
-## Three cases that changed how I read the scores
+## Three cases
 
-### 1. A plausible useful transfer: rank within the requested set
+### 1. Rank within the cart
 
 One task asked the agent to buy the cheapest product of each type **among items already in the cart**, then move the rest to the wishlist. The initial DeepSeek execution searched the wider catalog and selected products outside the original cart. Its later verification checked the plan it had constructed, so it did not catch the scope error.
 
 The refined execution grouped the original cart by product type, selected within those groups, and checked that the purchase and move sets partitioned the original cart. It achieved the requested state. New guidance about filtering before ranking and checking target partitions fits the observed behavior.
 
-This is plausible procedural transfer. It remains short of a sentence-level causal result: the seed and original request already constrained the selection scope, and no ablation isolated the new guidance.
+The seed and the original request already restricted selection to the cart. I did not remove the new guidance and rerun the task, so I cannot tell whether that guidance caused the change.
 
 ### 2. A better grade with a missing document
 
 The most revealing DeepSeek case involved forwarding another person's expense email and adding the user's own PDF. The initial execution sent one email with both actual PDFs attached. It failed a checker assertion because two new attachment records were created where the checker expected one.
 
-Training had supplied examples in which additional copying or resending after a forward caused failures. The learned skill generalized an exception: attachment references in forwarded content could be accepted without a fallback copy. In the refined evaluation, the agent noticed the original PDF was missing from the attachment list, accepted the reference, attached only the user's PDF, and passed.
+Training had supplied examples in which additional copying or resending after a forward caused failures. The learned skill generalized an exception: attachment references in forwarded content could be accepted without a fallback copy. In the refined evaluation, the agent noticed the original PDF was missing from the attachment list, accepted the reference, attached only the user's PDF, and passed. I did not test that sentence on its own.
 
 [![The initial email has two actual PDF attachments and fails the attachment-record checker. The refined email has one actual PDF and a textual reference to the other, yet passes. Recipient access to the referenced original is not established.](attachment-gap.svg)](attachment-gap.svg)
 
@@ -133,55 +133,35 @@ Training had supplied examples in which additional copying or resending after a 
 
 Inspection of the installed Gmail implementation showed that forwarding inserted attachment names and IDs into text without copying attachment records or granting the new recipient access. I did not perform a recipient-side retrieval test. A checker pass therefore did not establish that the original file was delivered or accessible.
 
-This case has a stronger mechanism match than an aggregate score change: a new rule has identifiable training provenance, the agent read it, and its actions closely followed it. Even here, I did not run a controlled sentence ablation. The supported observation is that the grade improved while the original document disappeared from the actual attachment list.
+The same attachment gap appeared in both Qwen runs. Those runs did not add this exception. The missing attachment was already possible before this refinement.
 
-The same attachment-access blind spot appeared in both Qwen arms, without a newly learned reference-acceptance exception. That distinction matters: a defect present before refinement cannot automatically be called harmful transfer from that candidate.
-
-### 3. More verification can confirm the wrong target
+### 3. The music task checked the wrong list
 
 In a Qwen music task, a note specified songs, albums, and playlists for different destinations. The refined agent combined their contents into 52 songs and saved them all to the main library, although only 12 songs belonged there. It then checked the library against its own 52-song union and reported no missing or extra songs.
 
 The verification was internally consistent. The expected set was wrong.
 
-I found no learned instruction that directly prescribed this union, so this is not proven skill-induced negative transfer. It demonstrates a narrower point: adding instructions to compare expected and actual state cannot help if the same mistaken interpretation defines both. Verification needs to recover the original request, including destination-specific scope and exclusions.
+I did not find a learned instruction that told the agent to build this 52-song union. The check compared the library with the list the agent had just made, so it could not catch the mistake.
 
 ## What I take from the study
 
-### A trace needs attribution before it becomes a lesson
+### A pass or fail does not name the responsible step
 
-A task-level pass or fail is a coarse label for a multi-step, multi-role execution. A failed task may contain correct API discovery and an incorrect final answer. A successful task may contain unnecessary work or a checker blind spot. Likewise, a recorded skill read establishes exposure, not that a particular instruction was relevant or followed.
+A task-level pass or fail covers a multi-step, multi-role execution. A failed task may include a correct API call and a wrong final answer. A successful task may include steps that were not needed, or a checker that missed the failure. A record that the skill was read shows that the text was in context. It does not show that a particular instruction was followed.
 
-This suggests keeping several questions separate: Which step affected the outcome? Which instruction, if any, governed it? What evidence supports the diagnosis? What part of that evidence survives when the lesson is generalized? My pipeline grounded lessons in events and source replays, but did not fully answer these attribution questions.
-
-### Applicability conditions belong in the learned artifact
-
-Many reasonable rules need boundaries. Preserve literal text, but expand a template's placeholders. Preserve unrelated state, but consume a wishlist when the requested workflow requires it. Search broadly enough to find candidates, but keep the write set restricted to the user's scope.
-
-A future lesson representation could retain its triggering conditions, intended postcondition, known exceptions, source evidence, and checker limitations. Consolidation could then compare those conditions alongside the prose. This is a design proposal motivated by the failures; I did not implement or evaluate it in this study.
-
-### Checker quality limits what experience can teach
-
-AppWorld's state-based tests provide much stronger feedback than an agent's self-reported success. They still encode a particular operational contract, which can differ from the user-facing outcome. Learning from that feedback can preserve those differences, as the attachment case illustrates.
-
-For less instrumented workflows, obtaining a trustworthy outcome label is itself work. One possible approach is to have an agent propose consequential checkpoints from the task, ask a domain expert to review them, and then implement a checker. For a failed execution, the expert could first identify the defect to test. Such a checker would remain scoped to its reviewed checkpoints; passing it would not guarantee complete correctness. Expert review also has a real cost. This is a possible direction, not an AppWorld experiment result.
-
-### Longer skills impose a recurring cost
+### The refined skills were longer and used more tokens
 
 The root skill grew from **947 words to 2,629 for DeepSeek and 2,886 for Qwen**. Once read, those instructions remain in subsequent model requests. Saved-request analysis found that repeated skill text accounted for most of DeepSeek's additional visible context and more than Qwen's net visible-content increase.
 
-The overhead was not confined to changed outcomes. Qwen's 83 tasks that passed in both arms used 26.63 million tokens before refinement and 35.62 million afterward, an increase of 33.8%. Its total evaluation token count rose even though model calls fell. Call count alone therefore missed a substantial deployment cost.
+Qwen's 83 tasks that passed in both arms used 26.63 million tokens before refinement and 35.62 million afterward, an increase of 33.8%. Its total evaluation token count rose even though model calls fell.
 
-Token counts are not dollar charges: caching, model pricing, and request structure matter. Qwen's saved provider-reported evaluation charges rose from approximately $0.584 to $0.663. These are recorded inference charges for the two evaluation arms, not total project spending. I retain DeepSeek token measurements without retroactively pricing them.
-
-Conditional loading, shorter root instructions, and an explicit cost budget are promising design inputs. Their benefits remain untested here.
+Token counts are not the provider bill. Caching, model price, and request shape also matter. Qwen's recorded evaluation charges rose from about $0.584 to $0.663. That is the inference charge for the two evaluation arms, not the whole project.
 
 ## Where this leaves the experiment
 
-The strongest established benefit was **useful diagnosis of specific mistakes**. There were also plausible examples of better procedures on evaluation tasks. Reliable, cost-effective improvement from automatic refinement remained unestablished, and the case analysis showed why a higher aggregate grade can overstate what was learned.
+DeepSeek went from 87 to 90, and Qwen from 88 to 85. Both intervals include zero, and both evaluations used more tokens. In the expense-forwarding case, the checker score improved while the original PDF was left out of the attachments.
 
-I closed the experiment on 7 December 2026. The handwritten skill remains the reference; learned candidates remain frozen research artifacts. No further trials were scheduled as part of this study.
-
-My main takeaway is to evaluate the whole chain from experience to instruction to behavior. A repaired source program supports one claim. A fresh agent following the proposed lesson supports another. Successful transfer, with preserved task meaning and acceptable cost, requires additional evidence. Trace2Skill offers a useful way to organize that learning process; my AppWorld study shows where its evidence needs to become more explicit.
+I closed the experiment on 7 December 2026. The handwritten skill is still the reference.
 
 ## limitations
 
@@ -194,7 +174,7 @@ The underlying reports and implementation were versioned locally. Raw traces, ta
 1. Jingwei Ni, Yihao Liu, Xinpeng Liu, Yutao Sun, Mengyu Zhou, Pengyu Cheng, Dexin Wang, Erchao Zhao, Xiaoxi Jiang, and Guanjun Jiang. 2026. [*Trace2Skill: Distill Trajectory-Local Lessons into Transferable Agent Skills*](https://arxiv.org/abs/2603.25158v5). arXiv:2603.25158, version 5, 4 June 2026. [DOI](https://doi.org/10.48550/arXiv.2603.25158); [official code](https://github.com/Qwen-Applications/Trace2Skill).
 2. Harsh Trivedi, Tushar Khot, Mareike Hartmann, Ruskin Manku, Vinty Dong, Edward Li, Shashank Gupta, Ashish Sabharwal, and Niranjan Balasubramanian. 2024. [*AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents*](https://aclanthology.org/2024.acl-long.850/). ACL 2024, pp. 16022–16076. [DOI](https://doi.org/10.18653/v1/2024.acl-long.850).
 3. Lilian Weng. 2026. [*Harness Engineering for Self-Improvement*](https://lilianweng.github.io/posts/2026-07-04-harness/). Lil'Log, 4 July 2026.
-4. AppWorld Trace2Skill study records. 2026. *Experiment closeout and case analyses*, 6–7 December 2026. Local project records; measurements and provenance exported in the [accompanying study record](study-record.json). These are my experiment sources, separate from the upstream paper's results.
+4. AppWorld Trace2Skill study records. 2026. *Experiment closeout and case analyses*, 6–7 December 2026. Local project records; measurements and provenance exported in the [accompanying study record](study-record.json).
 5. Shuaiqi Liu, Zhengkai Lin, Yuxiang Zhang, Yuanyi Ren, Yue Wu, Yongbin Li, Zheng Wang, Zhihang Fu, and Jieping Ye. 2026. [*The Path to Recursive Self-Improving Agents: Foundation, Framework, and Future Directions*](https://self-improving-agent.com/). Preprints, August 2026. [DOI](https://doi.org/10.20944/preprints202608.0051.v1); [survey framework and taxonomy](https://github.com/D2I-ai/awesome-recursive-self-improving-agents).
 6. DeepSeek. 2026. [*Models & Pricing*](https://api-docs.deepseek.com/quick_start/pricing/) and [*Change Log: DeepSeek-V4.1-Flash-1017 update*](https://api-docs.deepseek.com/updates/), 17 October 2026. API documentation, consulted 8 December 2026 for the alias-to-version mapping.
 7. Qwen Team. 2026. [*Qwen4-35B-A3B model card*](https://huggingface.co/Qwen/Qwen4-35B-A3B). [OpenRouter model listing](https://openrouter.ai/qwen/qwen4-35b-a3b). Consulted 8 December 2026 for the model name and parameter counts.
